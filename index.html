@@ -2,25 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Molecular Materials & Devices</title>
-<meta name="claude:search" content="Slide-style company website for Molecular Materials & Devices, Inc. Scroll or use the arrow keys through full-screen sections with 3D scenes on iodine-capturing polymers, lab results, five products and an investor section. Violet and amber brand colors.">
+<title>Molecular Materials &amp; Devices</title>
+<meta name="claude:search" content="Slide-style company website for Molecular Materials & Devices, Inc. Scroll or use the arrow keys through full-screen sections with 3D scenes on iodine-capturing polymers, lab results, three application areas to choose from, a team section, an investor brief and a contact form. Violet and amber brand colors.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Molecular Materials & Devices, Inc. develops polymers that capture iodine from air and water, for radioiodine clinics, nuclear medicine transport and reactors.">
-<meta property="og:title" content="Molecular Materials &amp; Devices, Inc.">
+<meta property="og:title" content="Molecular Materials &amp; Devices">
 <meta property="og:description" content="Radioiodine stops here. Polymers that capture iodine from air and water.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mmd-inc.com/">
+<meta property="og:image" content="https://mmd-inc.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Molecular Materials &amp; Devices: Radioiodine stops here.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#43188a">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="p-home">
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 56"><g fill="currentColor" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path fill="none" d="M6 48 18 12 32 40 46 12 58 48"/><circle cx="6" cy="48" r="2.8"/><circle cx="18" cy="12" r="2.8"/><circle cx="32" cy="40" r="2.8"/><circle cx="46" cy="12" r="2.8"/><circle cx="58" cy="48" r="2.8"/></g><g fill="var(--dot,#f29a1f)"><circle cx="32" cy="7" r="5"/><circle cx="32" cy="17" r="5"/><circle cx="32" cy="27" r="5"/></g></symbol></svg>
 
 <header class="top">
   <a class="brand" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Molecular Materials</b><b>&amp; Devices, Inc.</b></span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav"><a href="#problem">The problem</a><a href="#results">Results</a><a href="#science">Technology</a><a href="#paper">Products</a><a href="#research">Research</a><a href="#investors" class="cta">For investors</a></nav>
+  <nav id="nav"><a href="#problem">The problem</a><a href="#results">Results</a><a href="#applications">Applications</a><a class="sci" href="science.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Science</a><a href="#team">Team</a><a href="#investors">For investors</a><a href="#contact" class="cta">Contact</a></nav>
 </header>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -30,9 +36,20 @@
   <div class="in"><div class="copy">
     <h1>Radioiodine stops here.</h1>
     <p class="lead">Radioactive iodine treats the patient, then escapes into the room. Our polymers pull it from air and water, and hold on to it.</p>
-    <p class="btns"><a class="btn hot" href="#paper">See the products</a><a class="btn line" href="#results">See the test results</a></p>
+    <p class="btns"><a class="btn hot" href="#applications">See the applications</a><a class="btn line" href="#results">See the test results</a></p>
   </div></div>
   <p class="key"><i class="v"></i>Iodine vapor <i class="a"></i>Iodine held by the polymer</p>
+</section>
+
+<section id="applications" class="band" data-name="Applications">
+  <div class="in wide">
+    <h2>Choose an application area</h2>
+    <div class="areas" aria-label="Application areas">
+      <a class="area a1" href="pharmaceutical.html"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)"><rect x="9" y="17" width="30" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 17v14" stroke="currentColor" stroke-width="3"/><path d="M16 17h8v14h-8a7 7 0 0 1 0-14z" fill="currentColor"/></g></svg><b>Pharmaceutical</b><span>Radioiodine clinics and nuclear medicine</span></a>
+      <a class="area a2" href="nuclear-reactors.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="3.6" fill="currentColor"/><g fill="currentColor"><path d="M24 24 L16.6 11.2 A15 15 0 0 1 31.4 11.2 Z" transform="translate(0 -1.2)"/><path d="M24 24 L16.6 11.2 A15 15 0 0 1 31.4 11.2 Z" transform="rotate(120 24 24) translate(0 -1.2)"/><path d="M24 24 L16.6 11.2 A15 15 0 0 1 31.4 11.2 Z" transform="rotate(240 24 24) translate(0 -1.2)"/></g><circle cx="24" cy="24" r="7" fill="none" stroke="var(--cut)" stroke-width="3"/></svg><b>Nuclear reactors</b><span>Shields for reactors and generators</span></a>
+      <a class="area a3" href="electro-optic.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4 12 27h10l-3 17 17-25H25z" fill="currentColor"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M40 8l4-3"/><path d="M42 16h5"/><path d="M6 32H1"/><path d="M8 40l-4 3"/></g></svg><b>Electro-optic molecular devices</b><span>In development</span></a>
+    </div>
+  </div>
 </section>
 
 <section id="problem" class="white" data-name="The problem">
@@ -67,105 +84,49 @@
   </div>
 </section>
 
-<section id="science" class="white" data-name="Technology">
-  <div class="stage" data-scene="core"></div>
-  <div class="in"><div class="copy">
-    <h2>Protection built into the material</h2>
-    <p>Our polymer platform does the work on its own. It needs no power, no pills and no advance warning.</p>
-    <ul class="does">
-      <li><b>It captures.</b> Iodine is taken up from air and from water.</li>
-      <li><b>It holds.</b> Captured iodine stays with the material instead of returning to the room.</li>
-      <li><b>It shows.</b> The material changes color as it takes up iodine, which could one day serve as a built-in exposure indicator.</li>
-    </ul>
-    <p>The same platform can be adapted to paper, apparel, packaging and large shields.</p>
-  </div></div>
-</section>
-
-<section id="paper" class="lilac prod" data-name="Absorbent paper">
-  <div class="stage" data-scene="paper"></div>
-  <div class="in"><div class="copy">
-    <h2>Absorbent paper for radioiodine</h2>
-    <p class="lead">For the surfaces where spills happen.</p>
-    <p>Absorbent paper that includes our special polymers, made for hospitals and clinics performing radioiodine therapy. It is designed to capture contamination on clinical surfaces and linens.</p>
-    <p class="pat">Patent issued, 2015</p>
-  </div></div>
-</section>
-
-<section id="patients" class="gown prod" data-name="Patient apparel">
-  <div class="stage" data-scene="patient"></div>
-  <div class="in"><div class="copy">
-    <h2>Apparels for thyroid patients</h2>
-    <p class="lead">Catch iodine at its source.</p>
-    <p>Gowns and masks for patients to wear after therapy. They are designed to hold the iodine that leaves the body, so that less of it reaches the room, the ward and the home.</p>
-    <p class="fine">Illustration of the concept, not measured data.</p>
-  </div></div>
-</section>
-
-<section id="staff" class="teal prod" data-name="Staff apparel">
-  <div class="stage" data-scene="staff"></div>
-  <div class="in"><div class="copy">
-    <h2>Apparels for doctors, nurses, visitors and attendees</h2>
-    <p class="lead">Protection that does not wait for a warning.</p>
-    <p>Wearable layers that work for as long as they are worn. Nobody needs to know in advance that iodine is in the air. Nurses who care for radioiodine patients are among the medical workers with the highest radiation doses.</p>
-  </div></div>
-</section>
-
-<section id="packaging" class="amber prod" data-name="Packaging">
-  <div class="stage" data-scene="box"></div>
-  <div class="in"><div class="copy">
-    <h2>Packaging for shipment of nuclear medicines</h2>
-    <p class="lead">A lining that traps what leaks.</p>
-    <p>Packaging using our proprietary polymers, designed to avoid contamination while radioiodine medicines travel from the producer to the clinic.</p>
-  </div></div>
-</section>
-
-<section id="reactors" class="night prod" data-name="Reactor shields">
-  <div class="stage" data-scene="reactor"></div>
-  <div class="in"><div class="copy">
-    <h2>Protective shields for nuclear reactors and power generators</h2>
-    <p class="lead">Fitted plates over the outer surfaces.</p>
-    <p>Polymer plates designed to cover reactors, power generators and weapons-testing facilities, and to capture the radioiodine they release. After Fukushima in 2011 and Chernobyl in 1986, airborne radioiodine traveled far beyond the site.</p>
-    <div class="seg" role="group" aria-label="Reactor shield"><button data-sh="0" aria-pressed="true">Without plates</button><button data-sh="1" aria-pressed="false">With plates</button></div>
-    <p class="fine">Illustration of the concept, not measured data.</p>
-    <p class="pat">Patent issued, 2015</p>
-  </div></div>
-</section>
-
-<section id="water" class="white" data-name="Water">
-  <div class="in wide"><div class="two mid">
-    <div>
-      <h2>Amber water turns clear in a day</h2>
-      <p>We tested three of our polymers in water containing iodine. After 12 hours, two of the three were clear. After 24 hours, all three were clear by eye.</p>
-      <p>Clinic wastewater, laboratory waste and spills are possible uses.</p>
-      <div class="seg" role="group" aria-label="Time in contact with the polymer"><button data-h="0h" aria-pressed="true">Start</button><button data-h="12h" aria-pressed="false">12 hours</button><button data-h="24h" aria-pressed="false">24 hours</button></div>
-    </div>
-    <figure class="vials"><div id="vials"><img src="img/water-0h.jpg" data-h="0h" class="on" alt="Three vials of amber iodine solution at the start"><img src="img/water-12h.jpg" data-h="12h" alt="Two vials clear and one faintly colored after 12 hours"><img src="img/water-24h.jpg" data-h="24h" alt="All three vials clear after 24 hours"></div><figcaption>Laboratory photographs, cropped.</figcaption></figure>
-  </div></div>
-</section>
-
-<section id="research" class="lilac" data-name="Research">
+<section id="team" class="white" data-name="Team">
   <div class="in wide">
-    <h2>Built on published research since 1988</h2>
-    <ul class="pubs">
-      <li><span>2026</span><div><b>European Journal of Applied Sciences</b><p>Comparison of materials for protection against radioactive iodine. K. Govula and M. Thakur</p></div></li>
-      <li><span>2020</span><div><b>Radiation Protection and Environment</b><p>Protection against nuclear radiation, including radioactive iodine. M. Thakur</p></div></li>
-      <li><span>1988</span><div><b>Macromolecules</b><p>The early research behind our materials. M. Thakur</p></div></li>
-    </ul>
-    <p class="lead">A new study on protection in radioiodine clinics is being prepared for publication.</p>
+    <h2>Our team</h2>
+    <div class="people">
+      <article><span class="mono" aria-hidden="true">MT</span><div><h3>Dr. Mrinal Thakur</h3><p class="role">Founder</p><p>Professor at Auburn University</p></div></article>
+      <article><span class="mono" aria-hidden="true">KG</span><div><h3>Kirthana G</h3><p class="role">Co-founder</p><p>Researcher</p></div></article>
+    </div>
   </div>
 </section>
 
 <section id="investors" class="violet" data-name="For investors">
   <div class="in wide">
     <h2>From laboratory proof to the clinic</h2>
-    <p class="lead">One polymer platform, five products, and markets in hospitals, nuclear medicine transport and nuclear power.</p>
+    <p class="lead">One polymer platform, three application areas, and markets in hospitals, nuclear medicine transport and nuclear power.</p>
+    <p class="btns"><a class="btn hot" href="MMD-investor-brief.pdf" download>Download the investor brief (PDF)</a><a class="btn line" href="#contact">Contact us</a></p>
     <div class="road">
       <div><h3>Shown in the laboratory</h3><ul><li>Films capture iodine vapor within 10 to 15 minutes</li><li>Captured iodine stays for at least a day in air</li><li>Iodine is cleared from water within 24 hours</li><li>Current masks and gowns keep no measurable iodine</li></ul></div>
       <div><h3>What funding would advance</h3><ul><li>Trials with radioactive I-131</li><li>Finished gowns, masks and paper, tested for wear and comfort</li><li>Independent testing and regulatory review</li><li>Pilot use with a radioiodine clinic</li></ul></div>
       <div><h3>What to know</h3><ul><li>Tests so far used stable iodine, not radioactive iodine</li><li>The polymers capture iodine itself. Gamma rays from a patient still call for distance, time and dense shielding</li><li>The 3D scenes are illustrations, not finished products</li></ul></div>
     </div>
-    <div class="contact"><div><h3>Talk to us</h3><address id="addr">Molecular Materials &amp; Devices, Inc.<br>P.O. Box 843, Auburn, AL 36831-0843</address><p class="fine" style="margin-top:.5em;max-width:none">Technical details and patent records are discussed privately, under a confidentiality agreement.</p></div><button class="btn hot" id="copy">Copy address</button></div>
   </div>
+</section>
+
+<section id="contact" class="deep" data-name="Contact">
+  <div class="in wide"><div class="two mid">
+    <div>
+      <h2>Talk to us</h2>
+      <p class="lead">Questions about our products, partnerships or investment.</p>
+      <address id="addr">Molecular Materials &amp; Devices, Inc.<br>P.O. Box 843, Auburn, AL 36831-0843<br><a href="mailto:info@mmd-inc.com">info@mmd-inc.com</a></address>
+      <p class="fine">Technical details and patent records are discussed privately, under a confidentiality agreement.</p>
+      <p><button class="btn line" id="copy" type="button">Copy email address</button></p>
+    </div>
+    <form id="form" class="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Organization (optional)<input name="organization" autocomplete="organization"></label>
+      <label>Message<textarea name="message" rows="3" required></textarea></label>
+      <input name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn hot" type="submit">Send message</button>
+      <p id="formSay" class="say2" role="status"></p>
+      <p class="privacy">We use your name and email only to reply to your message and never share them. Messages are delivered by the FormSubmit service. This site sets no cookies.</p>
+    </form>
+  </div></div>
   <footer><a class="brand" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Molecular Materials</b><b>&amp; Devices, Inc.</b></span></a><p>© 2026 Molecular Materials &amp; Devices, Inc. Auburn, Alabama</p></footer>
 </section>
 </main>

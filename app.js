@@ -2,18 +2,18 @@
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const secs=$$('main section');let cur=0,paused=still;
+let secs=$$('main section:not([hidden])');let cur=0,paused=still;
 
 /* ---------- uptake bars: percent of starting weight ---------- */
 const bars=[['Our polymer A',89.5,1],['Our polymer B',8.55,1],['Light blue gown',.9],['Surgical mask',.8],['Dark blue gown',.6],['N-95 mask',.4],['N-94 mask',.4]];
-$('#bars').innerHTML=bars.map(([n,v,o])=>`<div class="bar ${o?'n':''}"><span>${n}</span><div><i style="width:${v*.8}%"></i><b>${v}%</b></div></div>`).join('');
+if($('#bars'))$('#bars').innerHTML=bars.map(([n,v,o])=>`<div class="bar ${o?'n':''}"><span>${n}</span><div><i style="width:${v*.8}%"></i><b>${v}%</b></div></div>`).join('');
 
 /* ---------- slides ---------- */
 const go=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView();
 const mark=()=>{const m=scrollY+innerHeight*.45;cur=0;secs.forEach((s,i)=>{if(s.offsetTop<=m)cur=i});
  $('#where').textContent=`${cur+1} of ${secs.length}: ${secs[cur].dataset.name}`;
- const id=secs[cur].id, key=secs[cur].classList.contains('prod')?'paper':id==='water'?'results':id;
- $$('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+ const key=secs[cur].id;
+ $$('#nav a').forEach(a=>{if(!a.hash||a.pathname!==location.pathname||a.classList.contains('cta')&&!document.getElementById('contact'))return;a.hash==='#'+key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(e.target.closest('input,button,a')&&!/Arrow|Page/.test(e.key))return;
@@ -26,12 +26,26 @@ $('#full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscre
 const mb=$('.menu'),nv=$('#nav');mb.onclick=()=>mb.setAttribute('aria-expanded',nv.classList.toggle('open'));
 nv.onclick=()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded',false)};
 $$('[data-h]').forEach(b=>b.tagName==='BUTTON'&&(b.onclick=()=>{$$('button[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#vials img').forEach(i=>i.classList.toggle('on',i.dataset.h===b.dataset.h))}));
-$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#addr').innerText);e.target.textContent='Address copied'}catch{e.target.textContent='Select the address to copy it'}};
+if($('#copy'))$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('info@mmd-inc.com');e.target.textContent='Email address copied'}catch{e.target.textContent='Select the address above to copy it'}};
+
+/* ---------- contact form ---------- */
+if($('#form')){const f=$('#form'),say=$('#formSay'),btn=f.querySelector('button');
+ f.onsubmit=async e=>{e.preventDefault();say.className='say2';let bad=null;
+  for(const el of f.querySelectorAll('[required]')){const ok=el.value.trim()&&(el.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=el}
+  if(bad){say.textContent=bad.name==='email'?'Enter a valid email address.':'Fill in your name, email and message.';say.classList.add('bad');bad.focus();return}
+  if(f._honey.value)return;
+  btn.disabled=true;btn.textContent='Sending…';say.textContent='';
+  const body={name:f.name.value.trim(),email:f.email.value.trim(),organization:f.organization.value.trim(),message:f.message.value.trim(),_subject:'New message from mmd-inc.com',_template:'table',_captcha:'false'};
+  try{const res=await fetch('https://formsubmit.co/ajax/mmdinc26@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+   const d=await res.json().catch(()=>({}));if(!res.ok||String(d.success)==='false')throw 0;
+   f.reset();say.textContent='Message sent. We will reply by email.'}
+  catch{say.textContent='The message could not be sent. Email us at info@mmd-inc.com instead.';say.classList.add('bad')}
+  btn.disabled=false;btn.textContent='Send message'}}
 
 /* ---------- clinic switch ---------- */
 const clinic={p:false,s:false};
-const say=()=>{$('#clinicSay').textContent=clinic.p&&clinic.s?'Both sides capture iodine. This is what our paper recommends.':clinic.p?'The patient releases less iodine into the room.':clinic.s?'Iodine still fills the room, but it is held before it reaches the wearer.':'Ordinary gowns and masks do not stop the iodine.'};
-$('#tp').onchange=e=>{clinic.p=e.target.checked;say();clinic.dress?.()};$('#ts').onchange=e=>{clinic.s=e.target.checked;say();clinic.dress?.()};say();
+const say=()=>{if(!$('#clinicSay'))return;$('#clinicSay').textContent=clinic.p&&clinic.s?'Both sides capture iodine. This is what our paper recommends.':clinic.p?'The patient releases less iodine into the room.':clinic.s?'Iodine still fills the room, but it is held before it reaches the wearer.':'Ordinary gowns and masks do not stop the iodine.'};
+if($('#tp')){$('#tp').onchange=e=>{clinic.p=e.target.checked;say();clinic.dress?.()};$('#ts').onchange=e=>{clinic.s=e.target.checked;say();clinic.dress?.()}};say();
 
 /* ---------- reactor plates switch ---------- */
 const shield={on:still,auto:true,set(v){shield.on=v;$$('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.sh==='1')===v))}};
@@ -263,7 +277,7 @@ reactor(S){const g=new THREE.Group();S.add(g);g.position.y=-1.35;g.scale.setScal
  const held=vapor(g,1500,()=>{const t=spot(off+th+.008);return{from:t.clone().add(V(rnd(-.1,.1),rnd(-.05,.1),rnd(-.1,.1))),to:t,dur:rnd(8,14),stay:1}},{U,size:.16,vio:'#f9a11b',swirl:.02,amt:0,hold:'#8f3f00'});
  let k=0;const tags=[{at:V(rx*1.12-.1,-1.42,2.05),name:'Reactor',plain:1},{at:V(hx*1.12,-1.42,2.05),name:'Generator hall',plain:1},{at:V(.2,2.25,0),name:''}];
  return{cam:[.9,3,10.2],at:[.05,.05,0],tags,tick(dt,T,mx,my,E){if(E<.1){shield.auto=true;k=still?1:0}if(shield.auto&&E>4&&!shield.on)shield.set(true);if(shield.auto&&E<4&&shield.on&&!still)shield.set(false);const want=shield.on?1:0;k=dt?k+Math.max(-dt/2.6,Math.min(dt/5,want-k)):want;U.uT.value=T;
-  plates.forEach(p=>{const e=ease((k*1.28-p.ord)/.28);p.visible=e>.002;p.position.copy(p.home).addScaledVector(p.dir,(1-e)*1.7);p.scale.setScalar(.25+.75*e)});free.u.uAmt.value=1-.93*ease((k-.15)/.75);held.u.uAmt.value=ease((k-.8)/.2);tags[2].name=k>.45?'With polymer plates':'Without plates';tags[2].note=k>.45?'Iodine release held back':'Iodine escapes';tags[2].state=k>.45?'ok':'bad';g.rotation.y=Math.sin(T*.14)*.22+mx*.22}}}
+  plates.forEach(p=>{const e=ease((k*1.28-p.ord)/.28);p.visible=e>.002;p.position.copy(p.home).addScaledVector(p.dir,(1-e)*1.7);p.scale.setScalar(.25+.75*e)});free.u.uAmt.value=1-.93*ease((k-.15)/.75);held.u.uAmt.value=ease((k-.8)/.2);tags[2].name=k>.45?'With polymer sheets':'Without sheets';tags[2].note=k>.45?'Iodine release held back':'Iodine escapes';tags[2].state=k>.45?'ok':'bad';g.rotation.y=Math.sin(T*.14)*.22+mx*.22}}}
 };
 
 const views=$$('.stage').map(el=>{const S=new THREE.Scene();S.environment=env;const k=new THREE.DirectionalLight('#fff',1.5);k.position.set(3,6,5);S.add(k);const f=new THREE.DirectionalLight('#d9c6ff',.5);f.position.set(-5,1,3);S.add(f);
