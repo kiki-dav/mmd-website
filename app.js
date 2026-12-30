@@ -26,7 +26,7 @@ $('#full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscre
 const mb=$('.menu'),nv=$('#nav');mb.onclick=()=>mb.setAttribute('aria-expanded',nv.classList.toggle('open'));
 nv.onclick=()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded',false)};
 $$('[data-h]').forEach(b=>b.tagName==='BUTTON'&&(b.onclick=()=>{$$('button[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#vials img').forEach(i=>i.classList.toggle('on',i.dataset.h===b.dataset.h))}));
-if($('#copy'))$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('info@mmd-inc.com');e.target.textContent='Email address copied'}catch{e.target.textContent='Select the address above to copy it'}};
+if($('#copy'))$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('mmdinc26@gmail.com');e.target.textContent='Email address copied'}catch{e.target.textContent='Select the address above to copy it'}};
 
 /* ---------- contact form ---------- */
 if($('#form')){const f=$('#form'),say=$('#formSay'),btn=f.querySelector('button');
@@ -39,7 +39,7 @@ if($('#form')){const f=$('#form'),say=$('#formSay'),btn=f.querySelector('button'
   try{const res=await fetch('https://formsubmit.co/ajax/mmdinc26@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
    const d=await res.json().catch(()=>({}));if(!res.ok||String(d.success)==='false')throw 0;
    f.reset();say.textContent='Message sent. We will reply by email.'}
-  catch{say.textContent='The message could not be sent. Email us at info@mmd-inc.com instead.';say.classList.add('bad')}
+  catch{say.textContent='The message could not be sent. Email us at mmdinc26@gmail.com instead.';say.classList.add('bad')}
   btn.disabled=false;btn.textContent='Send message'}}
 
 /* ---------- clinic switch ---------- */
