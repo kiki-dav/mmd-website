@@ -133,3 +133,11 @@ body.sub section[id]{scroll-margin-top:0}
 @media(max-width:620px){.top .subnav a{padding:7px 11px}.top .subnav .all{padding-left:4px;margin-right:0}}
 .top .subnav a{flex:none}
 @media(max-width:620px){.top .subnav .all{display:none}.top .subnav a span{display:none}.top .subnav{gap:6px}}
+
+/* news */
+.news{list-style:none;padding:0;margin:34px 0 0;max-width:760px;display:grid;gap:0}
+.news li{padding:22px 0;border-top:2px solid #e6dcf7}
+.news li:last-child{border-bottom:2px solid #e6dcf7}
+.news time{font-weight:700;color:var(--violet);font-size:.95rem}
+.news h2{font-size:clamp(1.3rem,2vw,1.6rem);margin:.3em 0 .2em}
+.news p{margin:0;max-width:62ch}
